@@ -1,0 +1,13 @@
+{
+  "service": "checkout",
+  "apiKey": "sk_test_EXAMPLEKEY1234567890",
+  "database": {
+    "host": "db.internal.acme.example",
+    "password": "demo-password-value",
+    "contact": "noreply@acme.example"
+  },
+  "supportEmail": "oncall@acme.example",
+  "webhook": "https://svc:hookpass@hooks.acme.example/checkout",
+  "retry": {"count": 3, "backoffSeconds": 2},
+  "features": ["cards", "wallets"]
+}

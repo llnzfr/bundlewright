@@ -1,0 +1,13 @@
+service: checkout
+replicas: 3
+database:
+  host: db.internal.acme.example
+  user: svc_checkout
+  password: yaml-demo-password
+  signingKey: |
+    yaml-block-line-one
+    yaml-block-line-two
+notify:
+  email: sre@acme.example
+  allowlisted: noreply@acme.example
+  token: yaml-token-value

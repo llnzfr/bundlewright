@@ -1,0 +1,9 @@
+[service]
+name = "checkout"
+timeout_seconds = 5
+contact = "noreply@acme.example"
+owner = "platform@acme.example"
+
+[auth]
+secret = "toml-demo-secret"
+token = "toml-demo-token"

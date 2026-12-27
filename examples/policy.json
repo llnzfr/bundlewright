@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "bundle": {
+    "name": "acme-checkout-support",
+    "description": "Allowlisted checkout diagnostics for a customer support ticket",
+    "max_file_bytes": 262144,
+    "max_total_bytes": 2097152
+  },
+  "files": [
+    {"source": "inputs/logs/checkout.log", "as": "logs/checkout.log"},
+    {"source": "inputs/config/app.json", "as": "config/app.json"},
+    {"source": "inputs/config/worker.env", "as": "config/worker.env"},
+    {"source": "inputs/config/deploy.yaml", "as": "config/deploy.yaml"},
+    {"source": "inputs/config/metrics.toml", "as": "config/metrics.toml"}
+  ],
+  "environment": ["APP_MODE", "REGION", "OPENAI_API_KEY", "DB_PASSWORD"],
+  "system": true,
+  "redaction": {
+    "emails": true,
+    "ip_addresses": false,
+    "custom": [
+      {"id": "customer_id", "pattern": "CUST-[0-9]{6}", "class": "customer.id"}
+    ],
+    "allowlist": ["noreply@acme.example"]
+  }
+}
